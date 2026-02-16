@@ -31,6 +31,10 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Optional environment variables
+
+Copy `.env.example` to `.env.local` when you want live Reddit chatter or future AI summarization features.
+
 ## Routes
 
 - `/` explorer
