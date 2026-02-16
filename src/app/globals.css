@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --bg-a: #eef8f3;
+  --bg-b: #fff9ef;
+  --bg-c: #dff1ff;
+  --panel-bg: rgba(255, 255, 255, 0.78);
+  --card-bg: rgba(255, 255, 255, 0.88);
+  --card-border: rgba(19, 68, 54, 0.16);
+  --ink-strong: #122b24;
+  --ink-muted: #45615a;
+  --accent: #0e9488;
+  --chip-bg: #d6f2ee;
+  --chip-ink: #0e4e48;
+}
+
+@theme inline {
+  --font-sans: var(--font-space-grotesk);
+  --font-display: var(--font-fraunces);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink-strong);
+  background:
+    radial-gradient(circle at 5% 10%, rgba(14, 148, 136, 0.2), transparent 35%),
+    radial-gradient(circle at 95% 0%, rgba(255, 180, 90, 0.22), transparent 30%),
+    linear-gradient(165deg, var(--bg-a), var(--bg-b) 45%, var(--bg-c));
+  font-family: var(--font-sans), sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), serif;
+  letter-spacing: -0.02em;
+}
+
+.hero-panel {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(251, 255, 247, 0.82)),
+    radial-gradient(circle at 85% 10%, rgba(14, 148, 136, 0.14), transparent 40%);
+}
+
+.card-glow {
+  box-shadow: 0 18px 45px rgba(20, 83, 70, 0.08);
+}

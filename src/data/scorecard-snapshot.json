@@ -1,0 +1,151 @@
+{
+  "fetchedAt": "2026-02-16T00:00:00.000Z",
+  "apiKeyMode": "SEED_FALLBACK",
+  "count": 12,
+  "rows": [
+    {
+      "id": "ut-austin",
+      "name": "The University of Texas at Austin",
+      "city": "Austin",
+      "state": "TX",
+      "undergrads": 42117,
+      "admissionRatePct": 31,
+      "graduationRatePct": 87,
+      "medianEarnings10yr": 75600,
+      "tuitionInState": 11678,
+      "tuitionOutState": 41070
+    },
+    {
+      "id": "ucla",
+      "name": "University of California, Los Angeles",
+      "city": "Los Angeles",
+      "state": "CA",
+      "undergrads": 32934,
+      "admissionRatePct": 9,
+      "graduationRatePct": 92,
+      "medianEarnings10yr": 80100,
+      "tuitionInState": 13804,
+      "tuitionOutState": 46326
+    },
+    {
+      "id": "georgia-tech",
+      "name": "Georgia Institute of Technology",
+      "city": "Atlanta",
+      "state": "GA",
+      "undergrads": 18942,
+      "admissionRatePct": 16,
+      "graduationRatePct": 90,
+      "medianEarnings10yr": 88400,
+      "tuitionInState": 11264,
+      "tuitionOutState": 32772
+    },
+    {
+      "id": "asu",
+      "name": "Arizona State University (Tempe)",
+      "city": "Tempe",
+      "state": "AZ",
+      "undergrads": 65174,
+      "admissionRatePct": 90,
+      "graduationRatePct": 69,
+      "medianEarnings10yr": 61800,
+      "tuitionInState": 12135,
+      "tuitionOutState": 33033
+    },
+    {
+      "id": "umich",
+      "name": "University of Michigan-Ann Arbor",
+      "city": "Ann Arbor",
+      "state": "MI",
+      "undergrads": 33244,
+      "admissionRatePct": 18,
+      "graduationRatePct": 93,
+      "medianEarnings10yr": 79300,
+      "tuitionInState": 17736,
+      "tuitionOutState": 59550
+    },
+    {
+      "id": "nyu",
+      "name": "New York University",
+      "city": "New York",
+      "state": "NY",
+      "undergrads": 29000,
+      "admissionRatePct": 12,
+      "graduationRatePct": 86,
+      "medianEarnings10yr": 86700,
+      "tuitionInState": 60978,
+      "tuitionOutState": 60978
+    },
+    {
+      "id": "uf",
+      "name": "University of Florida",
+      "city": "Gainesville",
+      "state": "FL",
+      "undergrads": 35491,
+      "admissionRatePct": 23,
+      "graduationRatePct": 89,
+      "medianEarnings10yr": 69400,
+      "tuitionInState": 6381,
+      "tuitionOutState": 28658
+    },
+    {
+      "id": "purdue",
+      "name": "Purdue University-Main Campus",
+      "city": "West Lafayette",
+      "state": "IN",
+      "undergrads": 38000,
+      "admissionRatePct": 50,
+      "graduationRatePct": 84,
+      "medianEarnings10yr": 73500,
+      "tuitionInState": 9992,
+      "tuitionOutState": 28794
+    },
+    {
+      "id": "northeastern",
+      "name": "Northeastern University",
+      "city": "Boston",
+      "state": "MA",
+      "undergrads": 22900,
+      "admissionRatePct": 7,
+      "graduationRatePct": 90,
+      "medianEarnings10yr": 83900,
+      "tuitionInState": 60890,
+      "tuitionOutState": 60890
+    },
+    {
+      "id": "osu",
+      "name": "The Ohio State University",
+      "city": "Columbus",
+      "state": "OH",
+      "undergrads": 46820,
+      "admissionRatePct": 54,
+      "graduationRatePct": 85,
+      "medianEarnings10yr": 67300,
+      "tuitionInState": 12505,
+      "tuitionOutState": 38400
+    },
+    {
+      "id": "uw",
+      "name": "University of Washington-Seattle",
+      "city": "Seattle",
+      "state": "WA",
+      "undergrads": 36400,
+      "admissionRatePct": 48,
+      "graduationRatePct": 84,
+      "medianEarnings10yr": 78400,
+      "tuitionInState": 12350,
+      "tuitionOutState": 41800
+    },
+    {
+      "id": "psu",
+      "name": "Pennsylvania State University (University Park)",
+      "city": "University Park",
+      "state": "PA",
+      "undergrads": 40400,
+      "admissionRatePct": 55,
+      "graduationRatePct": 86,
+      "medianEarnings10yr": 68300,
+      "tuitionInState": 20400,
+      "tuitionOutState": 41300
+    }
+  ]
+}
