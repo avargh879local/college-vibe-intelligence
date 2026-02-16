@@ -39,6 +39,8 @@ Open [http://localhost:3000](http://localhost:3000).
 - `/review?collegeId=ut-austin` submit review
 - `/moderation` moderation queue
 - `/api/colleges` filtered college payload
+- `/api/chatter/[id]` forum/reddit chatter feed (seed)
+- `/api/chatter/[id]?live=1` live Reddit + seed merge (if credentials configured)
 - `/api/vibe/[id]` vibe breakdown payload
 - `/api/reviews` get/post reviews
 
@@ -63,3 +65,8 @@ If the public `DEMO_KEY` is rate-limited, the script will ask for your own key a
 - College dataset is seeded demo data (not fully production ETL)
 - Review moderation is queue-only in this demo
 - No auth yet (`.edu` verification and role-based admin are next)
+
+## Chatter extension guide
+
+See:
+- `docs/EXTENDING_CHATTER.md`

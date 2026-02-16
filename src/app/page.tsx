@@ -71,6 +71,9 @@ export default function HomePage() {
               <span className="rounded-full bg-[var(--chip-bg)] px-3 py-1.5 text-sm font-medium text-[var(--chip-ink)]">
                 Verified student reviews
               </span>
+              <span className="rounded-full bg-[var(--chip-bg)] px-3 py-1.5 text-sm font-medium text-[var(--chip-ink)]">
+                Vibe Score + Love Score
+              </span>
             </div>
           </div>
 
@@ -154,6 +157,21 @@ export default function HomePage() {
             No colleges match this filter yet. Try loosening one filter.
           </p>
         )}
+      </section>
+
+      <section className="rounded-3xl border border-[var(--card-border)] bg-[var(--panel-bg)] p-5">
+        <h2 className="text-2xl font-semibold text-[var(--ink-strong)]">How the scores work</h2>
+        <p className="mt-2 text-sm text-[var(--ink-muted)]">
+          <strong className="text-[var(--ink-strong)]">Vibe Score</strong> measures overall fit using five weighted signals:
+          sentiment, activity, safety trend, outcomes, and affordability fit.
+        </p>
+        <p className="mt-2 text-sm text-[var(--ink-muted)]">
+          <strong className="text-[var(--ink-strong)]">Love Score</strong> measures emotional day-to-day fit using sentiment,
+          social-life signals, and dorm/housing experience.
+        </p>
+        <p className="mt-2 text-xs text-[var(--ink-muted)]">
+          Scores are directional signals, not guarantees. Use them with source links and your personal preferences.
+        </p>
       </section>
     </main>
   );

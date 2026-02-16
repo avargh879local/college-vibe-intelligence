@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { calculateVibeScore } from "@/lib/scoring";
-import { getCollegeById } from "@/lib/repository";
+import { calculateLoveScore, calculateVibeScore } from "@/lib/scoring";
+import { getCollegeById, listReviews } from "@/lib/repository";
 
 type Context = {
   params: Promise<{ id: string }>;
@@ -14,10 +14,13 @@ export async function GET(_: Request, context: Context) {
     return NextResponse.json({ error: "College not found" }, { status: 404 });
   }
 
+  const reviews = listReviews(college.id, "approved");
+
   return NextResponse.json({
     collegeId: college.id,
     name: college.name,
     score: calculateVibeScore(college.subscores),
+    loveScore: calculateLoveScore(college, reviews),
     subscores: college.subscores,
     confidence: college.confidence,
     lastUpdated: college.lastUpdated,

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ChatterMarquee } from "@/components/chatter-marquee";
+import { LovePill } from "@/components/love-pill";
 import { ScorePill } from "@/components/score-pill";
-import { calculateVibeScore } from "@/lib/scoring";
+import { calculateLoveScore, calculateVibeScore } from "@/lib/scoring";
 import { formatCurrency, formatDate, formatNumber, formatPercent } from "@/lib/format";
-import { getCollegeById, listReviews } from "@/lib/repository";
+import { getCollegeById, listChatter, listReviews } from "@/lib/repository";
 
 type CollegeDetailPageProps = {
   params: Promise<{ id: string }>;
@@ -19,6 +21,8 @@ export default async function CollegeDetailPage({ params }: CollegeDetailPagePro
 
   const score = calculateVibeScore(college.subscores);
   const reviews = listReviews(college.id, "approved");
+  const chatter = listChatter(college.id, 8);
+  const loveScore = calculateLoveScore(college, reviews);
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 md:px-8">
@@ -36,9 +40,10 @@ export default async function CollegeDetailPage({ params }: CollegeDetailPagePro
             <p className="mt-3 max-w-3xl text-base text-[var(--ink-muted)]">{college.oneLineEnvironment}</p>
           </div>
           <div className="rounded-2xl border border-[var(--card-border)] bg-white/85 p-4">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[var(--ink-muted)]">Vibe Score</p>
-            <div className="mt-2">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[var(--ink-muted)]">Vibe + Love Scores</p>
+            <div className="mt-2 flex flex-wrap gap-2">
               <ScorePill score={score} />
+              <LovePill score={loveScore} />
             </div>
             <p className="mt-3 text-xs text-[var(--ink-muted)]">
               Confidence {Math.round(college.confidence * 100)}% • Updated {formatDate(college.lastUpdated)}
@@ -55,6 +60,35 @@ export default async function CollegeDetailPage({ params }: CollegeDetailPagePro
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">
+        <article className="rounded-3xl border border-[var(--card-border)] bg-[var(--panel-bg)] p-5">
+          <h2 className="text-lg font-semibold text-[var(--ink-strong)]">What Vibe Score Means</h2>
+          <p className="mt-3 text-sm text-[var(--ink-muted)]">
+            Vibe Score is a 0-100 campus fit signal, not a popularity contest. It blends structured student sentiment, activity level,
+            safety trend, outcomes, and affordability fit.
+          </p>
+          <ul className="mt-3 space-y-2 text-sm text-[var(--ink-muted)]">
+            <li>
+              <strong className="text-[var(--ink-strong)]">Student Sentiment (30%):</strong> structured review tone and consistency
+            </li>
+            <li>
+              <strong className="text-[var(--ink-strong)]">Campus Activity (20%):</strong> event and org momentum
+            </li>
+            <li>
+              <strong className="text-[var(--ink-strong)]">Safety Trend (20%):</strong> normalized incident trend
+            </li>
+            <li>
+              <strong className="text-[var(--ink-strong)]">Outcome Value (15%):</strong> graduation plus 10-year earnings
+            </li>
+            <li>
+              <strong className="text-[var(--ink-strong)]">Affordability Fit (15%):</strong> cost pressure vs outcomes
+            </li>
+          </ul>
+          <p className="mt-3 text-sm text-[var(--ink-muted)]">
+            <strong className="text-[var(--ink-strong)]">Love Score ({loveScore})</strong> focuses on day-to-day emotional fit: social
+            life, dorm/housing comfort, and student sentiment.
+          </p>
+        </article>
+
         <article className="rounded-3xl border border-[var(--card-border)] bg-[var(--panel-bg)] p-5">
           <h2 className="text-lg font-semibold text-[var(--ink-strong)]">Reality vs Brochure</h2>
           <p className="mt-3 text-sm text-[var(--ink-muted)]">
@@ -75,7 +109,9 @@ export default async function CollegeDetailPage({ params }: CollegeDetailPagePro
             </p>
           </div>
         </article>
+      </section>
 
+      <section className="grid gap-4 md:grid-cols-2">
         <article className="rounded-3xl border border-[var(--card-border)] bg-[var(--panel-bg)] p-5">
           <h2 className="text-lg font-semibold text-[var(--ink-strong)]">Outcome + Environment Snapshot</h2>
           <ul className="mt-3 space-y-2 text-sm text-[var(--ink-muted)]">
@@ -98,6 +134,19 @@ export default async function CollegeDetailPage({ params }: CollegeDetailPagePro
               </span>
             ))}
           </div>
+        </article>
+
+        <article className="rounded-3xl border border-[var(--card-border)] bg-[var(--panel-bg)] p-5">
+          <h2 className="text-lg font-semibold text-[var(--ink-strong)]">Campus Chatter (Forums + Reddit)</h2>
+          <p className="mt-2 text-sm text-[var(--ink-muted)]">
+            Live-feel stream of what students are discussing right now. Hover to pause the scroll.
+          </p>
+          <div className="mt-4">
+            <ChatterMarquee items={chatter} />
+          </div>
+          <p className="mt-3 text-xs text-[var(--ink-muted)]">
+            Chatter cards are context signals, not verified facts. Always cross-check with official sources.
+          </p>
         </article>
       </section>
 

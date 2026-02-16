@@ -81,3 +81,18 @@ export type StudentReview = {
   scores: ReviewCategoryScores;
   status: ReviewStatus;
 };
+
+export type ChatterSentiment = "positive" | "mixed" | "negative";
+
+export type ChatterItem = {
+  id: string;
+  collegeId: string;
+  source: "Reddit" | "Forum" | "Community";
+  sourceUrl: string;
+  authorAlias: string;
+  postedAt: string;
+  text: string;
+  topics: string[];
+  sentiment: ChatterSentiment;
+  upvotes?: number;
+};

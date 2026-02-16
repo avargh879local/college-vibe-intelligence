@@ -1,6 +1,7 @@
 import { colleges, seedReviews } from "@/data/seed-data";
+import { seedChatter } from "@/data/chatter-seed";
 import { calculateVibeScore } from "@/lib/scoring";
-import type { College, ReviewStatus, StudentReview } from "@/lib/types";
+import type { ChatterItem, College, ReviewStatus, StudentReview } from "@/lib/types";
 
 type CollegeFilters = {
   search?: string;
@@ -110,4 +111,11 @@ export function getCompareColleges(ids: string[]): College[] {
   return clean
     .map((id) => getCollegeById(id))
     .filter((college): college is College => Boolean(college));
+}
+
+export function listChatter(collegeId: string, limit = 8): ChatterItem[] {
+  return seedChatter
+    .filter((item) => item.collegeId === collegeId)
+    .sort((a, b) => b.postedAt.localeCompare(a.postedAt))
+    .slice(0, limit);
 }

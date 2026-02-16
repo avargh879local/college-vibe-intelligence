@@ -50,3 +50,34 @@ h3 {
 .card-glow {
   box-shadow: 0 18px 45px rgba(20, 83, 70, 0.08);
 }
+
+.clamp-4 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.chatter-track {
+  width: max-content;
+  animation: chatter-scroll 42s linear infinite;
+}
+
+.chatter-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes chatter-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chatter-track {
+    animation: none;
+  }
+}
